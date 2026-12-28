@@ -171,6 +171,3 @@ Error: Cannot instantiate abstract class ReportExporter
 - **Abstract class (`ReportExporter`)** holds the shared data and steps, and leaves the formatting to its subclasses.
 - **Trait (`Timestampable`)** is a small piece of reusable code. Any class can use it, even one that has nothing to do with reports.
 
-## AI use
-
-I used an AI tool, Claude by Anthropic. It wrote the first version of the code and the explanations in this README. It also ran the test programs and the `getSku()` override test to produce the output shown above, and uploaded the files to this repository.
