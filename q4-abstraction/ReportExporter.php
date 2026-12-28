@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+// Name: Asare Bright Asinor Mensah Jr.
+// Student ID: 22483322
+// Question 4
+
+require_once __DIR__ . '/Exportable.php';
+require_once __DIR__ . '/Timestampable.php';
+
+abstract class ReportExporter implements Exportable
+{
+    use Timestampable;
+
+    public function __construct(
+        protected string $title,
+        protected string $date
+    ) {
+    }
+
+    abstract protected function formatHeader(array $columns): string;
+
+    abstract protected function formatRow(array $row): string;
+
+    protected function formatFooter(int $count): string
+    {
+        return "Records: $count - " . $this->stamp($this->date) . "\n";
+    }
+
+    // The order of the steps is fixed here. Subclasses only format each step.
+    final public function export(array $rows): string
+    {
+        if ($rows === []) {
+            throw new InvalidArgumentException('There are no rows to export.');
+        }
+
+        $firstRow = $rows[array_key_first($rows)];
+        $output = $this->formatHeader(array_keys($firstRow));
+        foreach ($rows as $row) {
+            $output .= $this->formatRow($row);
+        }
+        return $output . $this->formatFooter(count($rows));
+    }
+}
